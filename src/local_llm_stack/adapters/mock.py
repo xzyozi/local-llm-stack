@@ -33,6 +33,7 @@ class MockAdapter(EngineAdapter):
         )
         self._canned_response = canned_response
         self._loaded_model: str | None = None
+        self._seen_prefixes: set[str] = set()
         self.call_count = 0
 
     def capabilities(self) -> CapabilitySet:
@@ -61,9 +62,14 @@ class MockAdapter(EngineAdapter):
 
         prompt_tokens = sum(max(1, len(m.content.split())) for m in request.messages)
         completion_tokens = max(1, len(content.split()))
-        cache_hit: bool | None = (
-            self.call_count > 1 if (request.cache_prefix and self._capabilities.prefix_caching) else False
-        )
+        cache_hit: bool | None = False
+        if request.cache_prefix and self._capabilities.prefix_caching:
+            prefix_key = request.messages[0].content if request.messages else ""
+            if prefix_key in self._seen_prefixes:
+                cache_hit = True
+            else:
+                self._seen_prefixes.add(prefix_key)
+                cache_hit = False
         return GenerationResult(
             content=content,
             model=request.model,
