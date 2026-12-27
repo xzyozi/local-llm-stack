@@ -5,45 +5,38 @@
 ## 概要
 
 - **プロジェクト名**: `local-llm-stack`
-- **状態**: `waiting`（M0: 要件確定・ADR・検証基準の壁打ち中）
+- **状態**: `active`（M0 決定完了・M1: Phase 1 MVP 着手準備）
 - **最終確認日**: 2026-12-27
 - **リポジトリ**: `xzyozi/local-llm-stack`
 
 ## 目的
 
-上位層（API境界・推論制御・外部統合・観測）を下位層（ハードウェア・量子化形式・推論エンジン）から分離した、6層構成のローカルLLM推論基盤を設計・検証・実装する。
+上位層（API境界・推論制御・外部統合・観測）を下位層（ハードウェア・量子化形式・推論エンジン）から分離した、6層構成のローカルLLM推論ゲートウェイ基盤を設計・検証・実装する。
 
-## 対象範囲（現時点の前提・M0で確定）
+## 対象範囲（M0確定）
 
-- **対象**: コンシューマ端末（Apple Silicon ユニファイドメモリ、NVIDIA GPU + ホストRAM、CPUのみ等）でのローカル・オフライン推論基盤
-- **想定フェーズ**:
-  - `M0`: 要件確定・ADR・検証基準
-  - `M1`: Phase 1 MVP（最小要件）
-  - `M2`: Phase 2 拡張
-- **対象外（暫定）**: 24時間常駐の高並列バッチ処理、大規模クラウド分散推論（詳細は Issue #1・#2 で確定）
+- **最優先用途**: 複数ツール共通の推論ゲートウェイ（`localhost` API基盤）
+- **成果物形態**: 設計書＋ベンチマーク基盤＋最小ゲートウェイ（薄いラッパー）
+- **対象Tier**: Tier 1（Apple Silicon 16GB級）、Tier 2（Win/Linux NVIDIA VRAM 12GB+RAM 32GB級）、Tier 3（CPUのみ・API互換のみ）
+- **非目的（Non-Goals）**: 24時間常駐の高並列バッチ処理、クラウド向け大規模分散推論、GUIフロントエンド、モデルのファインチューニング・学習基盤、RAM 8GB以下の環境
 
-## 現在の論点（M0 Issues）
+## フェーズ状況
 
-- #1 最優先ユースケース・非目的・成果物形態の確定
-- #2 ハードウェア Tier とサポート下限の確定
-- #3 ADR: Layer 2 優先エンジン選定と Capability Matrix
-- #4 メモリ予算式・降格優先順位・SLO の確定
-- #5 Embedding / RAG の Phase 1 スコープと同居戦略
-- #6 API契約・エラー規約・localhostセキュリティ要件
-- #7 JSONL観測スキーマと MVP受入基準（DoD）・ベンチ手順
-- #8 モデル選定・取得・キャッシュ管理方針の確定
-- #9 実装言語・モック戦略・CI契約の確定
+- **`M0: 要件確定・ADR・検証基準`**: Issue #1〜#9 の全論点を決定済み（ADR-007 反映・PRマージ後に #3 をクローズして完了）
+- **`M1: Phase 1 MVP`**: 実装・設計・ベンチマーク Issue を起票して着手予定
+- **`M2: Phase 2 拡張`**: Phase 1 完了後に着手（Embedding / Hybrid RAG 統合、動的LoRA切替、投機的デコーディング等）
 
 ## 次のアクション
 
-1. Issue #1〜#9 を順に壁打ちし、決定事項を各 Issue に記録する。
-2. Layer 2 優先エンジン選定（#3）を `docs/adr/` に正式な ADR として作成する。
-3. 確定した要件・設計を `docs/` の正規文書へ反映し、`M1: Phase 1 MVP` の実装 Issue を起票する。
+1. 本PR（ADR-007 / `LLS-BD-001`）の `develop` マージ後に Issue #3 をクローズし、M0 を完了する。
+2. `M1: Phase 1 MVP` の Issue（IF/API仕様、`.github/ci.sh`、モック＆最小ゲートウェイ、`llama.cpp` アダプタ、メモリガード、JSONL観測、ベンチマーク＆SLO校正）を進める。
 
 ## 正本・規約へのリンク
 
 - プロジェクト概要: [`README.md`](README.md)
 - 用語集: [`CONTEXT.md`](CONTEXT.md)
+- 基本設計書: [`docs/design/LLS-BD-001_基本設計書.md`](docs/design/LLS-BD-001_基本設計書.md)
+- ADR-007（Layer 2エンジン選定・Capability Matrix）: [`docs/adr/ADR-007_layer2-engine-and-capability-matrix.md`](docs/adr/ADR-007_layer2-engine-and-capability-matrix.md)
 - 文書ガバナンス: [`docs/README.md`](docs/README.md)
 - ADRガイドライン: [`docs/adr/README.md`](docs/adr/README.md)
 - 課題管理方針: [`docs/features/README.md`](docs/features/README.md)
