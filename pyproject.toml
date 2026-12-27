@@ -59,9 +59,12 @@ ignore = []
 # "app/tool/__init__.py" = ["F401"]
 # "run.py" = ["E402"]
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.ruff.lint.isort]
 # 自分のプロジェクトのパッケージ名を指定（自動ソート時にローカルパッケージとして認識させるため）
-# known-first-party = ["app"]
+known-first-party = ["local_llm_stack"]
 force-sort-within-sections = true
 
 # ==========================================
@@ -106,6 +109,7 @@ exclude = [
 # ==========================================
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 python_files = ["test_*.py"]
 addopts = "-v --tb=short"
 
