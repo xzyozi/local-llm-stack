@@ -22,20 +22,22 @@
 
 ## フェーズ状況
 
-- **`M0: 要件確定・ADR・検証基準`**: Issue #1〜#9 の全論点を決定済み（ADR-007 反映・PRマージ後に #3 をクローズして完了）
-- **`M1: Phase 1 MVP`**: 実装・設計・ベンチマーク Issue を起票して着手予定
+- **`M0: 要件確定・ADR・検証基準`**: **完了**（Issue #1〜#9 全件クローズ、ADR-007 および `LLS-BD-001` 反映済み）
+- **`M1: Phase 1 MVP`**: 進行中（Issue #12〜#19、`LLS-IF-001` / `LLS-DS-001` 作成中）
 - **`M2: Phase 2 拡張`**: Phase 1 完了後に着手（Embedding / Hybrid RAG 統合、動的LoRA切替、投機的デコーディング等）
 
 ## 次のアクション
 
-1. 本PR（ADR-007 / `LLS-BD-001`）の `develop` マージ後に Issue #3 をクローズし、M0 を完了する。
-2. `M1: Phase 1 MVP` の Issue（IF/API仕様、`.github/ci.sh`、モック＆最小ゲートウェイ、`llama.cpp` アダプタ、メモリガード、JSONL観測、ベンチマーク＆SLO校正）を進める。
+1. `LLS-IF-001` / `LLS-DS-001` の PR マージ後に Issue #12 をクローズする。
+2. Issue #13（`.github/ci.sh`・Pythonパッケージ骨格・Mockアダプタ）から実装へ着手する。
 
 ## 正本・規約へのリンク
 
 - プロジェクト概要: [`README.md`](README.md)
 - 用語集: [`CONTEXT.md`](CONTEXT.md)
 - 基本設計書: [`docs/design/LLS-BD-001_基本設計書.md`](docs/design/LLS-BD-001_基本設計書.md)
+- IF/API仕様書: [`docs/design/LLS-IF-001_IF仕様書.md`](docs/design/LLS-IF-001_IF仕様書.md)
+- データ構造仕様書: [`docs/design/LLS-DS-001_データ構造仕様書.md`](docs/design/LLS-DS-001_データ構造仕様書.md)
 - ADR-007（Layer 2エンジン選定・Capability Matrix）: [`docs/adr/ADR-007_layer2-engine-and-capability-matrix.md`](docs/adr/ADR-007_layer2-engine-and-capability-matrix.md)
 - 文書ガバナンス: [`docs/README.md`](docs/README.md)
 - ADRガイドライン: [`docs/adr/README.md`](docs/adr/README.md)
