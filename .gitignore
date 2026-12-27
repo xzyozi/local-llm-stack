@@ -42,3 +42,10 @@ Thumbs.db
 
 # tmp_script
 tmp_script/*
+
+# Local LLM model weights / caches / runtime logs
+models/
+*.gguf
+*.safetensors
+*.bin
+logs/*.jsonl

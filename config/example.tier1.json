@@ -1,0 +1,18 @@
+{
+  "profile_id": "tier1_default",
+  "schema_version": "1.0",
+  "tier": "tier1",
+  "backend": "llama_cpp",
+  "bind_host": "127.0.0.1",
+  "bind_port": 8080,
+  "total_memory_mb": 16384,
+  "reserved_memory_mb": 4096,
+  "safety_margin_mb": 1024,
+  "max_queue_depth": 8,
+  "idle_ttl_sec": 300,
+  "request_timeout_sec": 120,
+  "kv_cache_quant_default": "q8_0",
+  "allow_kv_q4_0": false,
+  "log_content_opt_in": false,
+  "auth_token_env": null
+}
