@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 # プロジェクト固有の情報（ここだけ書き換えればOK）
 name = "local-llm-stack"
-version = "0.1.0"
+version = "0.0.1"
 description = "Hardware-decoupled 6-layer local LLM inference stack"
 readme = "README.md"
 requires-python = ">=3.10"
